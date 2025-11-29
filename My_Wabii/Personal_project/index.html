@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wabii — Static Preview</title>
+
+    <!-- Tailwind Play CDN - no Node required -->
+    <script src="https://cdn.tailwindcss.com"></script>
+      <!-- Lucide icons (UMD) -->
+      <script src="https://cdn.jsdelivr.net/npm/lucide@0.470.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Fonts (close match to original) -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="bg-gradient-to-br from-pink-50 via-rose-50 to-purple-50 text-foreground">
+
+    <!-- PASSWORD GATE -->
+    <div id="gate" class="min-h-screen flex items-center justify-center relative overflow-hidden gradient-romantic">
+      <div id="floating-hearts" aria-hidden="true"></div>
+
+      <div class="z-10 rounded-3xl p-8 max-w-md w-full mx-4 shadow-soft transform transition-all bg-white" id="gate-card">
+        <div class="flex justify-center -mt-12 mb-6">
+          <div class="w-20 h-20 rounded-full bg-gradient-to-br from-pink-400 to-pink-300 flex items-center justify-center shadow-glow text-white border-4 border-white">
+            <!-- lock icon -->
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+          </div>
+        </div>
+
+        <h1 class="font-script text-4xl md:text-5xl text-center text-foreground mb-2">Our Secret Place</h1>
+        <p class="text-center text-muted mb-6">Enter our special date to unlock <span class="text-pink-500">💕</span></p>
+
+        <form id="gate-form" class="space-y-4 relative">
+          <div class="relative">
+            <input id="gate-input" type="password" placeholder="Enter our secret password" class="w-full h-14 px-4 text-lg bg-white border border-pink-300 rounded-3xl pr-14 focus:outline-none focus:ring-2 focus:ring-pink-300" />
+            <button id="toggle-eye" type="button" aria-label="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-pink-500 w-9 h-9 rounded-full flex items-center justify-center border border-pink-200 bg-white/60 shadow-sm">
+              <!-- eye / eye-off — JS will toggle hidden class -->
+              <svg id="icon-eye" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg id="icon-eye-off" class="hidden" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9ca3a8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.7 21.7 0 0 1 5.06-6.94M3 3l18 18"/><path d="M9.88 9.88A3 3 0 0 0 14.12 14.12"/></svg>
+            </button>
+          </div>
+
+          <div class="text-center">
+            <button id="gate-submit" class="w-full h-14 rounded-2xl bg-gradient-to-r from-pink-400 to-pink-500 text-white font-semibold shadow-glow flex items-center justify-center gap-2"> 
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-2a5.5 5.5 0 0 0-7.8 0 5.56 5.56 0 0 0 0 7.85L12 23l9.8-10.55a5.56 5.56 0 0 0 0-7.85z"></path></svg>
+              Unlock Our Memories
+            </button>
+          </div>
+
+          <p id="gate-error" class="text-red-500 text-sm text-center hidden">That's not our special date — try again! 💔</p>
+        </form>
+
+        <p class="text-center text-muted text-xs mt-4">Hint: The day everything began... 🌹</p>
+      </div>
+    </div>
+
+    <!-- MAIN STATIC APP (hidden until correct password) -->
+    <div id="app" class="hidden min-h-screen">
+      <!-- NAV -->
+      <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 bg-transparent py-5 transition-all">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+          <button id="nav-logo" class="flex items-center gap-2"><svg class="w-6 h-6 text-red-500" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7-4.35-9.45-7.3C-0.08 10.2 3.05 6.5 6.55 5c3.5-1.5 5.47.3 5.9 1.1.43-.8 2.4-2.6 5.9-1.1 3.5 1.5 6.63 5.2 3.99 8.7C19 16.65 12 21 12 21z"></path></svg><span class="font-script text-2xl">Wabii & Me</span></button>
+
+          <div class="hidden md:flex items-center gap-4">
+            <div class="hidden md:flex items-center gap-4">
+            <button class="nav-link px-4 py-2" data-target="home">Home</button>
+            <button class="nav-link px-4 py-2" data-target="about">Our Story</button>
+            <button class="nav-link px-4 py-2" data-target="memories">Memories</button>
+            <button class="nav-link px-4 py-2" data-target="music">Music</button>
+            <button class="nav-link px-4 py-2" data-target="letters">Letters</button>
+          </div>
+
+          <div class="md:hidden"></div>
+            <div class="md:hidden"></div>
+        </div>
+      </nav>
+
+        <!-- Mobile bottom navigation (matches original) -->
+        <div class="md:hidden fixed bottom-4 left-4 right-4 glass-card rounded-2xl shadow-glow p-2">
+          <div class="flex justify-around" id="mobile-nav">
+            <button class="mobile-item p-3 rounded-xl text-primary" data-target="home" title="Home"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11.5L12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
+            <button class="mobile-item p-3 rounded-xl text-muted" data-target="about" title="Our Story"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a2 2 0 0 0-2 2v16a2 2 0 1 0 4 0V4a2 2 0 0 0-2-2z"/></svg></button>
+            <button class="mobile-item p-3 rounded-xl text-muted" data-target="memories" title="Memories"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3V5h18v1zM21 9H3v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9z"/></svg></button>
+            <button class="mobile-item p-3 rounded-xl text-muted" data-target="music" title="Music"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></button>
+            <button class="mobile-item p-3 rounded-xl text-muted" data-target="letters" title="Letters"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16V4zM4 8l8 5 8-5"/></svg></button>
+          </div>
+        </div>
+
+      <!-- HERO -->
+      <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden bg-gradient-to-br from-pink-200 via-rose-100 to-purple-200">
+        <div id="hero-hearts" aria-hidden="true"></div>
+        <div class="text-center z-10 px-4">
+          <div class="mb-6 animate-bounce">
+            <svg class="w-20 h-20 text-red-600 mx-auto" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7-4.35-9.45-7.3C-0.08 10.2 3.05 6.5 6.55 5c3.5-1.5 5.47.3 5.9 1.1.43-.8 2.4-2.6 5.9-1.1 3.5 1.5 6.63 5.2 3.99 8.7C19 16.65 12 21 12 21z"></path></svg>
+          </div>
+          <h1 class="font-script text-5xl md:text-7xl text-red-700 mb-4 drop-shadow-lg">To My Wabii</h1>
+          <p class="text-lg md:text-xl mb-2">A collection of our beautiful moments</p>
+          <p class="font-script text-2xl md:text-3xl mb-12">Happy Monthsary, My Love 💕</p>
+
+          <div class="flex justify-center gap-8 md:gap-12 mb-12">
+            <div class="text-center">
+              <p class="font-script text-4xl">2+</p>
+              <p class="text-sm text-muted">Years Together</p>
+            </div>
+            <div class="text-center">
+              <p class="font-script text-4xl">∞</p>
+              <p class="text-sm text-muted">Memories Made</p>
+            </div>
+            <div class="text-center">
+              <p class="font-script text-4xl">1</p>
+              <p class="text-sm text-muted">Forever Love</p>
+            </div>
+          </div>
+
+          <button id="to-about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted">↓</button>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-5xl text-center">
+          <div class="mb-8">
+            <h2 class="font-script text-4xl md:text-5xl mb-2">Our Love Story</h2>
+            <p class="text-muted mx-auto max-w-xl">Every love story is beautiful, but ours is my favorite. Here's how it all began...</p>
+          </div>
+
+          <div class="space-y-12 mt-12">
+            <div class="flex flex-col md:flex-row items-center gap-6">
+              <img src="assets/assets2/b3117200-d25e-4f3b-9f48-8a5cec6c3026.jpg" alt="The Day We Met" class="w-full md:w-1/2 rounded-2xl shadow-card object-cover aspect-[4/3]" />
+              <div class="md:w-1/2 text-left">
+                <p class="text-sm text-primary mb-2">April 15, 2023</p>
+                <h3 class="font-script text-3xl mb-3">The Day We Met Before my Birthday</h3>
+                <p class="text-muted">The universe had its plans, and on this beautiful day, our paths crossed. A simple hello turned into hours of conversation, and I knew there was something special about you.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-6 md:flex-row-reverse">
+              <img src="assets/assets2/photo_6150131772327399430_y.jpg" alt="First Date" class="w-full md:w-1/2 rounded-2xl shadow-card object-cover aspect-[4/3]" />
+              <div class="md:w-1/2 text-left">
+                <p class="text-sm text-primary mb-2">December 6 2023</p>
+                <h3 class="font-script text-3xl mb-3">First Date</h3>
+                <p class="text-muted">Nervous butterflies, shy glances, and the realization that I wanted to spend more time with you. That first date was the beginning of our beautiful journey.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-6">
+              <img src="assets/assets2/photo_6150131772327399431_y.jpg" alt="Growing Together" class="w-full md:w-1/2 rounded-2xl shadow-card object-cover aspect-[4/3]" />
+              <div class="md:w-1/2 text-left">
+                <p class="text-sm text-primary mb-2">2024</p>
+                <h3 class="font-script text-3xl mb-3">Growing Together</h3>
+                <p class="text-muted">Through ups and downs, we learned to support each other. Every challenge made us stronger, and every joy we shared became a treasured memory.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center gap-6 md:flex-row-reverse">
+              <img src="assets/assets2/photo_6150131772327399432_y.jpg" alt="Building Our Future" class="w-full md:w-1/2 rounded-2xl shadow-card object-cover aspect-[4/3.5]" />
+              <div class="md:w-1/2 text-left">
+                <p class="text-sm text-primary mb-2">2024-2025</p>
+                <h3 class="font-script text-3xl mb-3">Building Our Goals In life</h3>
+                <p class="text-muted">Dreams shared, plans made, and a love that continues to grow stronger each day. You are my today and all of my tomorrows.</p>
+              </div>
+            </div>
+
+            <div class="text-center mt-8 glass-card rounded-3xl p-8 shadow-soft max-w-2xl mx-auto">
+              <h3 class="font-script text-2xl mb-3">"In you, I found my home"</h3>
+              <p class="text-muted">Every moment with you feels like a dream I never want to wake up from. Thank you for being you, my Wabii. 💕</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEMORIES -->
+      <section id="memories" class="py-20 bg-gradient-to-b from-purple-50 to-white">
+        <div class="container mx-auto px-4 max-w-6xl text-center">
+          <h2 class="font-script text-3xl md:text-5xl mb-4">Our Memories</h2>
+          <p class="text-muted mb-8">Every picture tells a story, every moment a treasure.</p>
+
+          <div id="mem-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <!-- placeholder images will be filled by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- MUSIC -->
+      <section id="music" class="py-20 bg-white">
+        <div class="container mx-auto px-4 max-w-5xl text-center">
+          <h2 class="font-script text-3xl md:text-5xl mb-4">Our Playlist</h2>
+          <p class="text-muted mb-8">Songs that remind me of you, songs that tell our story.</p>
+
+          <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="glass-card p-6 rounded-3xl shadow-glow">
+              <div class="mx-auto max-w-xs">
+                <img id="album-art" src="assets/album1.svg" class="w-full rounded-2xl mb-6" />
+                <h3 id="song-title" class="font-script text-2xl mb-1">Perfect</h3>
+                <p id="song-artist" class="text-muted mb-4">Ed Sheeran</p>
+                
+                <!-- Progress bar and time display -->
+                <div class="mb-4">
+                  <input type="range" id="progress-bar" class="w-full h-1 bg-gray-300 rounded-lg appearance-none cursor-pointer" min="0" max="100" value="0">
+                  <div class="flex justify-between text-xs text-muted mt-2">
+                    <span id="current-time">0:00</span>
+                    <span id="duration">0:00</span>
+                  </div>
+                </div>
+                
+                <div class="flex items-center justify-center gap-4">
+                  <button id="prev-song" class="w-10 h-10 rounded-full bg-gray-200 text-gray-700 font-bold text-lg hover:bg-gray-300 transition">◀</button>
+                  <button id="play-toggle" class="w-14 h-14 rounded-full bg-primary text-white font-bold text-lg hover:bg-pink-600 transition">▶</button>
+                  <button id="next-song" class="w-10 h-10 rounded-full bg-gray-200 text-gray-700 font-bold text-lg hover:bg-gray-300 transition">▶</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="song-list" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LETTERS -->
+      <section id="letters" class="py-20 bg-gradient-to-t from-pink-50 to-white">
+        <div class="container mx-auto px-4 max-w-6xl text-center">
+          <h2 class="font-script text-3xl md:text-5xl mb-4">Letters For You</h2>
+          <p class="text-muted mb-8">Words from my heart to yours. Love letters, wisdom, and reminders.</p>
+
+          <div id="filters" class="flex flex-wrap justify-center gap-2 mb-8"></div>
+
+          <div id="letters-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="py-12 bg-white border-t border-gray-200">
+        <div class="container mx-auto px-4 text-center">
+          <div class="mb-4">
+            <svg class="w-8 h-8 text-red-500 mx-auto mb-2" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7-4.35-9.45-7.3C-0.08 10.2 3.05 6.5 6.55 5c3.5-1.5 5.47.3 5.9 1.1.43-.8 2.4-2.6 5.9-1.1 3.5 1.5 6.63 5.2 3.99 8.7C19 16.65 12 21 12 21z"></path></svg>
+            <p class="font-script text-2xl mb-2">Made with all my love for you, Wabii</p>
+            <p class="text-sm text-muted">Every moment with you is a treasure 💕</p>
+          </div>
+          <p class="text-xs text-gray-500">© 2025 - Forever & Always</p>
+        </div>
+      </footer>
+    </div>
+
+    <script src="scripts.js" defer></script>
+  </body>
+</html>
